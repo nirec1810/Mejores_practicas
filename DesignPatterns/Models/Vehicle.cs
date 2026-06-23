@@ -17,6 +17,8 @@ namespace DesignPatterns.Models
         public string Color { get; set; }
         public string Brand { get; set; }
         public string Model { get; set; }
+
+        public int Year { get; set; }
         public double Gas { get; set; }
         public double FuelLimit { get; set; }
 
@@ -24,12 +26,13 @@ namespace DesignPatterns.Models
 
         #region Constructors
 
-        public Vehicle(string color, string brand, string model, double fuelLimit = 10)
+        public Vehicle(string color, string brand, string model, int year, double fuelLimit = 10)
         {
             ID = Guid.NewGuid();
             Color = color;
             Brand = brand;
             Model = model;
+            Year = year;
             FuelLimit = fuelLimit;
         }
 

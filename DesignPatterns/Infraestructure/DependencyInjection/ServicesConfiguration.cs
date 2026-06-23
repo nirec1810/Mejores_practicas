@@ -9,6 +9,7 @@ namespace DesignPatterns.Infraestructure.DependencyInjection
         {
             // Usar DBVehicleRepository al integrar Base de datos
             //services.AddTransient<IVehicleRepository, DBVehicleRepository>();
+            // Mientras BD no esta lista:
             services.AddTransient<IVehicleRepository, MyVehiclesRepository>();
         }
     }

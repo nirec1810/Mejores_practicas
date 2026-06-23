@@ -1,3 +1,4 @@
+using System;
 using DesignPatterns.Models;
 
 namespace DesignPatterns.ModelBuilders
@@ -7,6 +8,7 @@ namespace DesignPatterns.ModelBuilders
         private string color = "red";
         private string model = "Mustang";
         private string brand = "Ford";
+        private int year = DateTime.Now.Year;
 
 
         public CarBuilder setColor(string color)
@@ -26,10 +28,16 @@ namespace DesignPatterns.ModelBuilders
             this.model = model;
             return this;
         }
-        
-        public Vehicle Build()
+
+        public CarBuilder setYear(int year)
         {
-            return new Car(color, model, brand);
+            this.year = year;
+            return this;
+        }
+
+        public Car build()
+        {
+            return new Car(color, model, brand, year);
         }
     }
 }
